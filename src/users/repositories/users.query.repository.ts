@@ -62,7 +62,7 @@ export const usersQueryRepository = {
     const res = await usersCollection.findOne({ _id: new ObjectId(id) });
 
     if (!res) {
-      throw new RepositoryNotFoundError('Blog not exist');
+      throw new RepositoryNotFoundError('User not exist');
     }
     return mapToView(res);
   },

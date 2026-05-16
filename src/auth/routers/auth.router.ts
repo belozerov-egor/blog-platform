@@ -10,6 +10,9 @@ import { codeInputValidation } from '../validation/code-input.validation';
 import { emailInputValidation } from '../validation/email-input.validation';
 import { registrationEmailResendingHandler } from './handlers/registration-email-resending-handler';
 import { registrationConfirmationHandler } from './handlers/registration-confirmation-handler';
+import { refreshTokenHandler } from './handlers/refresh-token-handler';
+import { logoutHandler } from './handlers/logout-hadnler';
+import { refreshTokenGuardMiddleware } from '../../core/middlewares/refresh-token-guard.middleware';
 
 export const authRouter = Router({});
 
@@ -43,4 +46,6 @@ authRouter
     emailInputValidation,
     inputValidationResultMiddleware,
     registrationEmailResendingHandler,
-  );
+  )
+  .post('/refresh-token', refreshTokenGuardMiddleware, refreshTokenHandler)
+  .post('/logout', refreshTokenGuardMiddleware, logoutHandler);
