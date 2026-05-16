@@ -1,8 +1,6 @@
-import jwt from 'jsonwebtoken';
 import { NextFunction, Request, Response } from 'express';
 import { HttpStatus } from '../types/http-statuses';
-
-const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret_key';
+import { jwtService } from '../../auth/application/jwt.service';
 
 export const jwtAuthGuardMiddleware = (
   req: Request,
@@ -19,10 +17,9 @@ export const jwtAuthGuardMiddleware = (
   const token = authHeader.split(' ')[1];
 
   try {
-    const payload = jwt.verify(token, JWT_SECRET) as {
-      userId: string;
-      userLogin: string;
-    };
+    const payload = jwtService.verify<{ userId: string; userLogin: string }>(
+      token,
+    );
 
     req.user = {
       userId: payload.userId,
