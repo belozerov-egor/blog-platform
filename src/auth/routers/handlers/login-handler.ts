@@ -8,10 +8,11 @@ export const loginHandler = async (
   res: Response,
 ) => {
   try {
-    const { accessToken } = await authService.login(
+    const { accessToken, refreshToken } = await authService.login(
       req.body.loginOrEmail,
       req.body.password,
     );
+    res.cookie('refreshToken', refreshToken, { httpOnly: true, secure: true });
     res.send({ accessToken });
   } catch (e) {
     errorsHandler(e, res);

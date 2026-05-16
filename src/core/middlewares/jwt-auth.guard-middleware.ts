@@ -15,10 +15,10 @@ export const jwtAuthGuardMiddleware = (
   }
 
   const token = authHeader.split(' ')[1];
-
   try {
     const payload = jwtService.verify<{ userId: string; userLogin: string }>(
       token,
+      'accessToken',
     );
 
     req.user = {

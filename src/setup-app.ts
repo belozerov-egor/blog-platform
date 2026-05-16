@@ -1,4 +1,5 @@
 import express, { Express } from 'express';
+import cookieParser from 'cookie-parser';
 import {
   AUTH_PATH,
   BLOGS_PATH,
@@ -16,6 +17,7 @@ import { commentsRouter } from './comments/routers/comments.router';
 
 export const setupApp = (app: Express) => {
   app.use(express.json());
+  app.use(cookieParser());
 
   app.get('/', (req, res) => {
     res.status(200).send('Hello world!');

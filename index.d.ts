@@ -7,6 +7,11 @@ declare global {
         userId: string;
         userLogin: string;
       };
+      refreshTokenPayload?: {
+        userId: string;
+        jti: string;
+        exp: number;
+      };
     }
   }
 }
