@@ -1,6 +1,7 @@
 import { Request, Response, Router } from 'express';
 import { HttpStatus } from '../../core/types/http-statuses';
 import {
+  apiCallLogCollection,
   blogsCollection,
   commentsCollection,
   devicesCollection,
@@ -16,6 +17,8 @@ testingRouter.delete('/all-data', async (req: Request, res: Response) => {
     postsCollection.deleteMany(),
     usersCollection.deleteMany(),
     commentsCollection.deleteMany(),
+    devicesCollection.deleteMany(),
+    apiCallLogCollection.deleteMany(),
   ]);
   res.sendStatus(HttpStatus.NoContent);
 });

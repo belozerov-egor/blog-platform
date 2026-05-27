@@ -14,6 +14,9 @@ import { refreshTokenHandler } from './handlers/refresh-token-handler';
 import { logoutHandler } from './handlers/logout-hadnler';
 import { refreshTokenGuardMiddleware } from '../../core/middlewares/refresh-token-guard.middleware';
 import { rateLimitMiddleware } from '../../core/middlewares/rate-limit.middleware';
+import { passwordRecoveryHandler } from './handlers/password-recovery-handler';
+import { newPasswordHandler } from './handlers/new-password-handler';
+import { newPasswordInputValidation } from '../validation/new-password-input.validation';
 
 export const authRouter = Router({});
 
@@ -51,6 +54,20 @@ authRouter
     emailInputValidation,
     inputValidationResultMiddleware,
     registrationEmailResendingHandler,
+  )
+  .post(
+    '/password-recovery',
+    rateLimitMiddleware,
+    emailInputValidation,
+    inputValidationResultMiddleware,
+    passwordRecoveryHandler,
+  )
+  .post(
+    '/new-password',
+    rateLimitMiddleware,
+    newPasswordInputValidation,
+    inputValidationResultMiddleware,
+    newPasswordHandler,
   )
   .post('/refresh-token', refreshTokenGuardMiddleware, refreshTokenHandler)
   .post('/logout', refreshTokenGuardMiddleware, logoutHandler);

@@ -2,20 +2,24 @@ import { WithId } from 'mongodb';
 import { PaginationAndSorting } from '../../core/types/pagination-and-sorting';
 import { PostSortField } from '../routers/input/post-sort-field';
 import { Post } from '../domain/post';
-import { postsRepository } from '../repositories/posts.repository';
 import { PostAttributes } from './dtos/post-attributes';
-import { blogsService } from '../../blogs/application/blogs.service';
+import { BlogsService } from '../../blogs/application/blogs.service';
+import { PostsRepository } from '../repositories/posts.repository';
 
-export const postsService = {
+export class PostsService {
+  constructor(
+    private readonly postsRepository: PostsRepository,
+    private readonly blogsService: BlogsService,
+  ) {}
   async findMany(queryDto: PaginationAndSorting<PostSortField>): Promise<{
     items: WithId<Post>[];
     totalCount: number;
   }> {
-    return postsRepository.findMany(queryDto);
-  },
+    return this.postsRepository.findMany(queryDto);
+  }
   async findByIdOrFail(id: string): Promise<WithId<Post>> {
-    return postsRepository.findByIdOrFail(id);
-  },
+    return this.postsRepository.findByIdOrFail(id);
+  }
   async findForBlog(
     blogId: string,
     queryDto: PaginationAndSorting<PostSortField>,
@@ -23,11 +27,11 @@ export const postsService = {
     items: WithId<Post>[];
     totalCount: number;
   }> {
-    await blogsService.findByIdOrFail(blogId);
-    return postsRepository.findForBlog(blogId, queryDto);
-  },
+    await this.blogsService.findByIdOrFail(blogId);
+    return this.postsRepository.findForBlog(blogId, queryDto);
+  }
   async create(dto: PostAttributes): Promise<string> {
-    const blog = await blogsService.findByIdOrFail(dto.blogId);
+    const blog = await this.blogsService.findByIdOrFail(dto.blogId);
     const newBlog: Post = {
       title: dto.title,
       content: dto.content,
@@ -36,13 +40,13 @@ export const postsService = {
       blogName: blog.name,
       createdAt: new Date(),
     };
-    return postsRepository.create(newBlog);
-  },
+    return this.postsRepository.create(newBlog);
+  }
   async update(id: string, dto: PostAttributes): Promise<void> {
-    await postsRepository.update(id, dto);
+    await this.postsRepository.update(id, dto);
     return;
-  },
+  }
   async delete(id: string): Promise<void> {
-    await postsRepository.delete(id);
-  },
-};
+    await this.postsRepository.delete(id);
+  }
+}

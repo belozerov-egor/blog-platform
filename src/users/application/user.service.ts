@@ -1,25 +1,30 @@
 import crypto from 'crypto';
-import { bcryptService } from '../../auth/application/bcrypt.service';
+import { BcryptService } from '../../auth/application/bcrypt.service';
 import { User, UserViewModel } from '../domain/user';
-import { usersRepository } from '../repositories/users.repository';
 import { UserAttributes } from './dtos/user-attributes';
 import { UserQueryInput } from '../routers/input/user-query-input';
-import { usersQueryRepository } from '../repositories/users.query.repository';
 import { ConflictError } from '../../core/errors/conflict.error';
 import { CONFIRMATION_CODE_TTL_MS } from '../../core/config/confirmation.config';
+import { UsersRepository } from '../repositories/users.repository';
+import { UsersQueryRepository } from '../repositories/users.query.repository';
 
-export const usersService = {
+export class UsersService {
+  constructor(
+    public usersRepository: UsersRepository,
+    public usersQueryRepository: UsersQueryRepository,
+    public bcryptService: BcryptService,
+  ) {}
   async assertLoginAndEmailUnique(login: string, email: string): Promise<void> {
-    const existingLogin = await usersRepository.findByLoginOrEmail(login);
+    const existingLogin = await this.usersRepository.findByLoginOrEmail(login);
     if (existingLogin) {
       throw new ConflictError('Login is already taken', 'login');
     }
 
-    const existingEmail = await usersRepository.findByLoginOrEmail(email);
+    const existingEmail = await this.usersRepository.findByLoginOrEmail(email);
     if (existingEmail) {
       throw new ConflictError('Email is already taken', 'email');
     }
-  },
+  }
   async findMany(queryDto: UserQueryInput): Promise<{
     items: UserViewModel[];
     totalCount: number;
@@ -27,15 +32,15 @@ export const usersService = {
     pageSize: number;
     pagesCount: number;
   }> {
-    return usersQueryRepository.findMany(queryDto);
-  },
+    return this.usersQueryRepository.findMany(queryDto);
+  }
   async findByIdOrFail(id: string): Promise<UserViewModel> {
-    return usersQueryRepository.findByIdOrFail(id);
-  },
+    return this.usersQueryRepository.findByIdOrFail(id);
+  }
   async create(dto: UserAttributes): Promise<string> {
     const { login, password, email } = dto;
-    await usersService.assertLoginAndEmailUnique(login, email);
-    const passwordHash = await bcryptService.generateHash(password);
+    await this.assertLoginAndEmailUnique(login, email);
+    const passwordHash = await this.bcryptService.generateHash(password);
 
     const newUser: User = {
       login,
@@ -48,10 +53,10 @@ export const usersService = {
         isConfirmed: true,
       },
     };
-    return await usersRepository.create(newUser);
-  },
+    return await this.usersRepository.create(newUser);
+  }
 
   async delete(id: string): Promise<void> {
-    return await usersRepository.delete(id);
-  },
-};
+    return await this.usersRepository.delete(id);
+  }
+}

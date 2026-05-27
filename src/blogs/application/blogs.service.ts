@@ -1,22 +1,26 @@
 import { BlogsQueryInput } from '../routers/input/blogs-query.input';
 import { WithId } from 'mongodb';
-import { blogsRepository } from '../repositories/blogs.repository';
+import { BlogsRepository } from '../repositories/blogs.repository';
 import { BlogAttributes } from './dtos/blog-attributes';
 import { Blog } from '../domain/blog';
 import { PostForBlogAttributes } from './dtos/post-for-blog-attributes';
-import { postsRepository } from '../../posts/repositories/posts.repository';
 import { Post } from '../../posts/domain/post';
+import { PostsRepository } from '../../posts/repositories/posts.repository';
 
-export const blogsService = {
+export class BlogsService {
+  constructor(
+    private readonly postsRepository: PostsRepository,
+    private readonly blogsRepository: BlogsRepository,
+  ) {}
   async findMany(queryDto: BlogsQueryInput): Promise<{
     items: WithId<Blog>[];
     totalCount: number;
   }> {
-    return blogsRepository.findMany(queryDto);
-  },
+    return this.blogsRepository.findMany(queryDto);
+  }
   async findByIdOrFail(id: string): Promise<WithId<Blog>> {
-    return blogsRepository.findByIdOrFail(id);
-  },
+    return this.blogsRepository.findByIdOrFail(id);
+  }
   async create(dto: BlogAttributes): Promise<string> {
     const newBlog: Blog = {
       name: dto.name,
@@ -25,17 +29,17 @@ export const blogsService = {
       createdAt: new Date(),
       isMembership: false,
     };
-    return blogsRepository.create(newBlog);
-  },
+    return this.blogsRepository.create(newBlog);
+  }
   async update(id: string, dto: BlogAttributes): Promise<void> {
-    await blogsRepository.update(id, dto);
+    await this.blogsRepository.update(id, dto);
     return;
-  },
+  }
   async delete(id: string): Promise<void> {
-    await blogsRepository.delete(id);
-  },
+    await this.blogsRepository.delete(id);
+  }
   async createPost(id: string, dto: PostForBlogAttributes): Promise<string> {
-    const blog = await blogsRepository.findByIdOrFail(id);
+    const blog = await this.blogsRepository.findByIdOrFail(id);
     const newPost: Post = {
       title: dto.title,
       shortDescription: dto.shortDescription,
@@ -44,6 +48,6 @@ export const blogsService = {
       blogName: blog.name,
       createdAt: new Date(),
     };
-    return postsRepository.create(newPost);
-  },
-};
+    return this.postsRepository.create(newPost);
+  }
+}

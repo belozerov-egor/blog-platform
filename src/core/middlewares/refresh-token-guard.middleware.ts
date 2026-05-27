@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
 import { HttpStatus } from '../types/http-statuses';
-import { jwtService } from '../../auth/application/jwt.service';
-import { refreshTokenBlacklistRepository } from '../../auth/repositories/refresh-token-blacklist.repository';
+import { jwtService, securityService } from '../../compossition-root';
+import { UnauthorizedError } from '../errors/unauthorized.error';
 
 export const refreshTokenGuardMiddleware = async (
   req: Request,
@@ -14,23 +14,34 @@ export const refreshTokenGuardMiddleware = async (
     return;
   }
 
-  let payload: { userId: string; jti: string; exp: number };
+  let payload: {
+    userId: string;
+    jti: string;
+    deviceId: string;
+    iat: number;
+    exp: number;
+  };
   try {
-    payload = jwtService.verify<{ userId: string; jti: string; exp: number }>(
-      refreshToken,
-      'refreshToken',
-    );
+    payload = jwtService.verify<{
+      userId: string;
+      jti: string;
+      deviceId: string;
+      iat: number;
+      exp: number;
+    }>(refreshToken, 'refreshToken');
   } catch {
     res.sendStatus(HttpStatus.Unauthorized);
     return;
   }
 
-  const isBlacklisted = await refreshTokenBlacklistRepository.isBlacklisted(
-    payload.jti,
-  );
-  if (isBlacklisted) {
-    res.sendStatus(HttpStatus.Unauthorized);
-    return;
+  try {
+    await securityService.verifyDeviceVersion(payload.deviceId, payload.iat);
+  } catch (e) {
+    if (e instanceof UnauthorizedError) {
+      res.sendStatus(HttpStatus.Unauthorized);
+      return;
+    }
+    throw e;
   }
 
   req.refreshTokenPayload = payload;
