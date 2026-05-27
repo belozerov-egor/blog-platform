@@ -7,28 +7,29 @@ const JWT_EXPIRES_IN = parseInt(
   10,
 );
 
-export const jwtService = {
+export class JwtService {
   sign(
     accessPayload: object,
     refreshPayload: object,
-  ): { accessToken: string; refreshToken: string } {
+  ): { accessToken: string; refreshToken: string; iat: number; exp: number } {
     const accessToken = jwt.sign(accessPayload, ACCESS_SECRET, {
       expiresIn: JWT_EXPIRES_IN,
     });
     const refreshToken = jwt.sign(refreshPayload, REFRESH_SECRET, {
       expiresIn: JWT_EXPIRES_IN * 2,
     });
-
-    return {
-      accessToken,
-      refreshToken,
+    const { iat, exp } = jwt.decode(refreshToken) as {
+      iat: number;
+      exp: number;
     };
-  },
+
+    return { accessToken, refreshToken, iat, exp };
+  }
 
   verify<T>(token: string, type: 'accessToken' | 'refreshToken'): T {
     return jwt.verify(
       token,
       type === 'accessToken' ? ACCESS_SECRET : REFRESH_SECRET,
     ) as T;
-  },
-};
+  }
+}
