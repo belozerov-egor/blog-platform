@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import { usersService } from '../../application/user.service';
 import { HttpStatus } from '../../../core/types/http-statuses';
 import { errorsHandler } from '../../../core/errors/errors.handler';
+import { usersService } from '../../../compossition-root';
 
 export const deleteUserHandler = async (
   req: Request<{ id: string }>,

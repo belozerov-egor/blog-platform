@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { HttpStatus } from '../types/http-statuses';
-import { jwtService } from '../../auth/application/jwt.service';
+import { jwtService } from '../../compossition-root';
 
 export const jwtAuthGuardMiddleware = (
   req: Request,

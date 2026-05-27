@@ -4,8 +4,8 @@ import { BlogsQueryInput } from '../input/blogs-query.input';
 import { matchedData } from 'express-validator';
 import { setDefaultSortAndPaginationIfNotExist } from '../../../core/helpers/set-default-sort-and-pagination';
 import { getPagesCount } from '../../../core/helpers/get-pages-count';
-import { blogsService } from '../../application/blogs.service';
 import { errorsHandler } from '../../../core/errors/errors.handler';
+import { blogsService } from '../../../compossition-root';
 
 export async function getBlogListHandler(
   req: Request<{}, {}, {}, BlogsQueryInput>,

@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
 import { errorsHandler } from '../../../core/errors/errors.handler';
 import { UserAttributes } from '../../../users/application/dtos/user-attributes';
-import { authService } from '../../application/auth.service';
 import { HttpStatus } from '../../../core/types/http-statuses';
+import { authService } from '../../../compossition-root';
 
 export const registerHandler = async (
   req: Request<{}, {}, UserAttributes>,

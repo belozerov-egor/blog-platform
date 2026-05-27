@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { authService } from '../../application/auth.service';
 import { errorsHandler } from '../../../core/errors/errors.handler';
+import { authService } from '../../../compossition-root';
 
 export const meHandlers = async (req: Request, res: Response) => {
   try {

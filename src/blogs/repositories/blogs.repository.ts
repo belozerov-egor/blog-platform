@@ -5,7 +5,7 @@ import { RepositoryNotFoundError } from '../../core/errors/repository-not-found.
 import { BlogAttributes } from '../application/dtos/blog-attributes';
 import { Blog } from '../domain/blog';
 
-export const blogsRepository = {
+export class BlogsRepository {
   async findMany(
     queryDto: BlogsQueryInput,
   ): Promise<{ items: WithId<Blog>[]; totalCount: number }> {
@@ -27,11 +27,10 @@ export const blogsRepository = {
 
     const totalCount = await blogsCollection.countDocuments(filter);
     return { items, totalCount };
-  },
-
+  }
   async findById(id: string): Promise<WithId<Blog> | null> {
     return blogsCollection.findOne({ _id: new ObjectId(id) });
-  },
+  }
 
   async findByIdOrFail(id: string): Promise<WithId<Blog>> {
     const res = await blogsCollection.findOne({ _id: new ObjectId(id) });
@@ -40,12 +39,12 @@ export const blogsRepository = {
       throw new RepositoryNotFoundError('Blog not exist');
     }
     return res;
-  },
+  }
 
   async create(newBlog: Blog): Promise<string> {
     const insertResult = await blogsCollection.insertOne(newBlog);
     return insertResult.insertedId.toString();
-  },
+  }
 
   async delete(id: string): Promise<void> {
     const deleteResult = await blogsCollection.deleteOne({
@@ -55,7 +54,7 @@ export const blogsRepository = {
       throw new RepositoryNotFoundError('Blog not found');
     }
     return;
-  },
+  }
 
   async update(id: string, dto: BlogAttributes): Promise<void> {
     const updateResult = await blogsCollection.updateOne(
@@ -72,5 +71,5 @@ export const blogsRepository = {
       throw new RepositoryNotFoundError('Blog not exist');
     }
     return;
-  },
-};
+  }
+}

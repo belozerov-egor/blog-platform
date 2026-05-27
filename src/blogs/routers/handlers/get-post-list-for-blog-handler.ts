@@ -4,9 +4,9 @@ import { PaginationAndSorting } from '../../../core/types/pagination-and-sorting
 import { matchedData } from 'express-validator';
 import { setDefaultSortAndPaginationIfNotExist } from '../../../core/helpers/set-default-sort-and-pagination';
 import { errorsHandler } from '../../../core/errors/errors.handler';
-import { postsService } from '../../../posts/application/posts.service';
 import { mapToPostViewModel } from '../../../posts/routers/mappers/map-to-post-view-model.util';
 import { getPagesCount } from '../../../core/helpers/get-pages-count';
+import { postsService } from '../../../compossition-root';
 
 export const getPostListForBlogHandler = async (
   req: Request<{ id: string }, {}, {}, PaginationAndSorting<PostSortField>>,

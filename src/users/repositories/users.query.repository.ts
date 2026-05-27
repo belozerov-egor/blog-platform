@@ -5,7 +5,7 @@ import { UserQueryInput } from '../routers/input/user-query-input';
 import { getPagesCount } from '../../core/helpers/get-pages-count';
 import { RepositoryNotFoundError } from '../../core/errors/repository-not-found.error';
 
-export const usersQueryRepository = {
+export class UsersQueryRepository {
   async findMany(dto: UserQueryInput): Promise<{
     items: UserViewModel[];
     totalCount: number;
@@ -57,7 +57,7 @@ export const usersQueryRepository = {
       pageSize,
       pagesCount: getPagesCount(pageSize, totalCount),
     };
-  },
+  }
   async findByIdOrFail(id: string): Promise<UserViewModel> {
     const res = await usersCollection.findOne({ _id: new ObjectId(id) });
 
@@ -65,8 +65,8 @@ export const usersQueryRepository = {
       throw new RepositoryNotFoundError('User not exist');
     }
     return mapToView(res);
-  },
-};
+  }
+}
 
 function mapToView(user: WithId<User>): UserViewModel {
   return {

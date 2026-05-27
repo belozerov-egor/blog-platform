@@ -2,8 +2,8 @@ import { Request, Response } from 'express';
 import { HttpStatus } from '../../../core/types/http-statuses';
 import { mapToPostViewModel } from '../mappers/map-to-post-view-model.util';
 import { PostAttributes } from '../../application/dtos/post-attributes';
-import { postsService } from '../../application/posts.service';
 import { errorsHandler } from '../../../core/errors/errors.handler';
+import { postsService } from '../../../compossition-root';
 
 export const createPostHandler = async (
   req: Request<{}, {}, PostAttributes>,
