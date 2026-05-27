@@ -13,12 +13,14 @@ import { registrationConfirmationHandler } from './handlers/registration-confirm
 import { refreshTokenHandler } from './handlers/refresh-token-handler';
 import { logoutHandler } from './handlers/logout-hadnler';
 import { refreshTokenGuardMiddleware } from '../../core/middlewares/refresh-token-guard.middleware';
+import { rateLimitMiddleware } from '../../core/middlewares/rate-limit.middleware';
 
 export const authRouter = Router({});
 
 authRouter
   .post(
     '/login',
+    rateLimitMiddleware,
     loginInputValidation,
     inputValidationResultMiddleware,
     loginHandler,
@@ -31,18 +33,21 @@ authRouter
   )
   .post(
     '/registration',
+    rateLimitMiddleware,
     userInputDtoValidation,
     inputValidationResultMiddleware,
     registerHandler,
   )
   .post(
     '/registration-confirmation',
+    rateLimitMiddleware,
     codeInputValidation,
     inputValidationResultMiddleware,
     registrationConfirmationHandler,
   )
   .post(
     '/registration-email-resending',
+    rateLimitMiddleware,
     emailInputValidation,
     inputValidationResultMiddleware,
     registrationEmailResendingHandler,

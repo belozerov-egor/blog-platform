@@ -3,6 +3,7 @@ import { HttpStatus } from '../../core/types/http-statuses';
 import {
   blogsCollection,
   commentsCollection,
+  devicesCollection,
   postsCollection,
   usersCollection,
 } from '../../db/mongo.db';
