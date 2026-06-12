@@ -14,15 +14,18 @@ import { UsersService } from '../../users/application/user.service';
 import { JwtService } from './jwt.service';
 import { SecurityService } from '../../security/application/security.service';
 import { Device } from '../../security/domain/device';
+import { inject, injectable } from 'inversify';
 
+@injectable()
 export class AuthService {
   constructor(
-    private readonly bcryptService: BcryptService,
-    private readonly usersRepository: UsersRepository,
-    private readonly usersQueryRepository: UsersQueryRepository,
-    private readonly usersService: UsersService,
-    private readonly jwtService: JwtService,
-    private readonly securityService: SecurityService,
+    @inject(BcryptService) private readonly bcryptService: BcryptService,
+    @inject(UsersRepository) private readonly usersRepository: UsersRepository,
+    @inject(UsersQueryRepository)
+    public usersQueryRepository: UsersQueryRepository,
+    @inject(UsersService) private readonly usersService: UsersService,
+    @inject(JwtService) private readonly jwtService: JwtService,
+    @inject(SecurityService) private readonly securityService: SecurityService,
   ) {}
   async login(
     loginOrEmail: string,

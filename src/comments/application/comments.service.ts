@@ -6,13 +6,16 @@ import { PostsService } from '../../posts/application/posts.service';
 import { CommentsRepository } from '../repositories/comments.repository';
 import { CommentsQueryRepository } from '../repositories/comments.query.repository';
 import { PostsRepository } from '../../posts/repositories/posts.repository';
+import { inject } from 'inversify';
 
 export class CommentsService {
   constructor(
-    private readonly postsService: PostsService,
+    @inject(PostsService) private readonly postsService: PostsService,
+    @inject(CommentsRepository)
     private readonly commentsRepository: CommentsRepository,
+    @inject(CommentsQueryRepository)
     private readonly commentsQueryRepository: CommentsQueryRepository,
-    private readonly postsRepository: PostsRepository,
+    @inject(PostsRepository) private readonly postsRepository: PostsRepository,
   ) {}
   async findManyComments(
     postId: string,

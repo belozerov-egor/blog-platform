@@ -7,13 +7,16 @@ import { ConflictError } from '../../core/errors/conflict.error';
 import { CONFIRMATION_CODE_TTL_MS } from '../../core/config/confirmation.config';
 import { UsersRepository } from '../repositories/users.repository';
 import { UsersQueryRepository } from '../repositories/users.query.repository';
+import { inject } from 'inversify';
 
 export class UsersService {
   constructor(
-    public usersRepository: UsersRepository,
+    @inject(UsersRepository) public usersRepository: UsersRepository,
+    @inject(UsersQueryRepository)
     public usersQueryRepository: UsersQueryRepository,
-    public bcryptService: BcryptService,
+    @inject(BcryptService) public bcryptService: BcryptService,
   ) {}
+
   async assertLoginAndEmailUnique(login: string, email: string): Promise<void> {
     const existingLogin = await this.usersRepository.findByLoginOrEmail(login);
     if (existingLogin) {

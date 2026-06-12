@@ -3,7 +3,9 @@ import { usersCollection } from '../../db/mongo.db';
 import { ObjectId, WithId } from 'mongodb';
 import { RepositoryNotFoundError } from '../../core/errors/repository-not-found.error';
 import { BadRequestError } from '../../core/errors/bad-request.error';
+import { injectable } from 'inversify';
 
+@injectable()
 export class UsersRepository {
   async findByLoginOrEmail(loginOrEmail: string): Promise<WithId<User> | null> {
     return usersCollection.findOne({

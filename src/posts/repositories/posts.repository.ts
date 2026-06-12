@@ -6,9 +6,12 @@ import { RepositoryNotFoundError } from '../../core/errors/repository-not-found.
 import { PaginationAndSorting } from '../../core/types/pagination-and-sorting';
 import { PostSortField } from '../routers/input/post-sort-field';
 import { postsCollection } from '../../db/mongo.db';
-
+import { inject, injectable } from 'inversify';
+@injectable()
 export class PostsRepository {
-  constructor(private readonly blogsRepository: BlogsRepository) {}
+  constructor(
+    @inject(BlogsRepository) private readonly blogsRepository: BlogsRepository,
+  ) {}
   async findMany(
     queryDto: PaginationAndSorting<PostSortField>,
   ): Promise<{ items: WithId<Post>[]; totalCount: number }> {

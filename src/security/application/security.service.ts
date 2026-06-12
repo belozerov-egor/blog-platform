@@ -4,9 +4,14 @@ import { DevicesRepository } from '../repositories/devices.repository';
 import { UnauthorizedError } from '../../core/errors/unauthorized.error';
 import { ForbiddenError } from '../../core/errors/forbidden.error';
 import { RepositoryNotFoundError } from '../../core/errors/repository-not-found.error';
+import { inject, injectable } from 'inversify';
 
+@injectable()
 export class SecurityService {
-  constructor(private readonly devicesRepository: DevicesRepository) {}
+  constructor(
+    @inject(DevicesRepository)
+    private readonly devicesRepository: DevicesRepository,
+  ) {}
 
   async createDevice(device: Device): Promise<void> {
     await this.devicesRepository.create(device);

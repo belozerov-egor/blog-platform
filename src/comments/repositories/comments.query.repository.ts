@@ -5,7 +5,9 @@ import { CommentViewModel, TComment } from '../domain/comment';
 import { getPagesCount } from '../../core/helpers/get-pages-count';
 import { CommentsSortField } from '../routers/input/comments-sort-field';
 import { PaginationAndSorting } from '../../core/types/pagination-and-sorting';
+import { injectable } from 'inversify';
 
+@injectable()
 export class CommentsQueryRepository {
   async findMany(
     postId: string,

@@ -1,3 +1,4 @@
+import 'reflect-metadata';
 import { UsersQueryRepository } from './users/repositories/users.query.repository';
 import { UsersRepository } from './users/repositories/users.repository';
 import { UsersService } from './users/application/user.service';
@@ -15,39 +16,46 @@ import { DevicesRepository } from './security/repositories/devices.repository';
 import { DevicesQueryRepository } from './security/repositories/devices.query.repository';
 import { SecurityService } from './security/application/security.service';
 import { ApiCallLogRepository } from './rate-limit/repositories/api-call-log.repository';
+import { Container } from 'inversify';
 
-export const usersQueryRepository = new UsersQueryRepository();
-export const usersRepository = new UsersRepository();
-export const bcryptService = new BcryptService();
-export const commentsQueryRepository = new CommentsQueryRepository();
-export const commentsRepository = new CommentsRepository();
-export const blogsRepository = new BlogsRepository();
-export const jwtService = new JwtService();
-export const devicesRepository = new DevicesRepository();
-export const devicesQueryRepository = new DevicesQueryRepository();
-export const apiCallLogRepository = new ApiCallLogRepository();
-export const postsRepository = new PostsRepository(blogsRepository);
-export const securityService = new SecurityService(devicesRepository);
+const container: Container = new Container();
 
-export const blogsService = new BlogsService(postsRepository, blogsRepository);
-export const postsService = new PostsService(postsRepository, blogsService);
+container
+  .bind<UsersQueryRepository>(UsersQueryRepository)
+  .to(UsersQueryRepository);
+container.bind<UsersRepository>(UsersRepository).to(UsersRepository);
+container.bind<BcryptService>(BcryptService).to(BcryptService);
+container.bind<UsersService>(UsersService).to(UsersService);
+container.bind<AuthService>(AuthService).to(AuthService);
+container.bind<PostsRepository>(PostsRepository).to(PostsRepository);
+container.bind<PostsService>(PostsService).to(PostsService);
+container.bind<BlogsService>(BlogsService).to(BlogsService);
+container.bind<BlogsRepository>(BlogsRepository).to(BlogsRepository);
+container
+  .bind<CommentsQueryRepository>(CommentsQueryRepository)
+  .to(CommentsQueryRepository);
+container.bind<CommentsRepository>(CommentsRepository).to(CommentsRepository);
+container.bind<CommentsService>(CommentsService).to(CommentsService);
+container.bind<JwtService>(JwtService).to(JwtService);
+container.bind<DevicesRepository>(DevicesRepository).to(DevicesRepository);
+container
+  .bind<DevicesQueryRepository>(DevicesQueryRepository)
+  .to(DevicesQueryRepository);
+container.bind<SecurityService>(SecurityService).to(SecurityService);
+container
+  .bind<ApiCallLogRepository>(ApiCallLogRepository)
+  .to(ApiCallLogRepository);
 
-export const usersService = new UsersService(
-  usersRepository,
-  usersQueryRepository,
-  bcryptService,
-);
-export const authService = new AuthService(
-  bcryptService,
-  usersRepository,
-  usersQueryRepository,
-  usersService,
-  jwtService,
-  securityService,
-);
-export const commentsService = new CommentsService(
-  postsService,
-  commentsRepository,
-  commentsQueryRepository,
-  postsRepository,
+export const authService = container.get<AuthService>(AuthService);
+export const blogsService = container.get<BlogsService>(BlogsService);
+export const postsService = container.get<PostsService>(PostsService);
+export const usersService = container.get<UsersService>(UsersService);
+export const securityService = container.get<SecurityService>(SecurityService);
+export const blogsRepository = container.get<BlogsRepository>(BlogsRepository);
+export const commentsService = container.get<CommentsService>(CommentsService);
+export const jwtService = container.get<JwtService>(JwtService);
+export const apiCallLogRepository =
+  container.get<ApiCallLogRepository>(ApiCallLogRepository);
+export const devicesQueryRepository = container.get<DevicesQueryRepository>(
+  DevicesQueryRepository,
 );
