@@ -4,7 +4,9 @@ import { User, UserViewModel } from '../domain/user';
 import { UserQueryInput } from '../routers/input/user-query-input';
 import { getPagesCount } from '../../core/helpers/get-pages-count';
 import { RepositoryNotFoundError } from '../../core/errors/repository-not-found.error';
+import { injectable } from 'inversify';
 
+@injectable()
 export class UsersQueryRepository {
   async findMany(dto: UserQueryInput): Promise<{
     items: UserViewModel[];

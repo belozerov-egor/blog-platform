@@ -5,11 +5,13 @@ import { Post } from '../domain/post';
 import { PostAttributes } from './dtos/post-attributes';
 import { BlogsService } from '../../blogs/application/blogs.service';
 import { PostsRepository } from '../repositories/posts.repository';
+import { inject, injectable } from 'inversify';
 
+@injectable()
 export class PostsService {
   constructor(
-    private readonly postsRepository: PostsRepository,
-    private readonly blogsService: BlogsService,
+    @inject(PostsRepository) private readonly postsRepository: PostsRepository,
+    @inject(BlogsService) private readonly blogsService: BlogsService,
   ) {}
   async findMany(queryDto: PaginationAndSorting<PostSortField>): Promise<{
     items: WithId<Post>[];

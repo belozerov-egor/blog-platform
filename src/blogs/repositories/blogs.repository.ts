@@ -4,7 +4,9 @@ import { BlogsQueryInput } from '../routers/input/blogs-query.input';
 import { RepositoryNotFoundError } from '../../core/errors/repository-not-found.error';
 import { BlogAttributes } from '../application/dtos/blog-attributes';
 import { Blog } from '../domain/blog';
+import { injectable } from 'inversify';
 
+@injectable()
 export class BlogsRepository {
   async findMany(
     queryDto: BlogsQueryInput,

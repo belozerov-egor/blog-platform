@@ -1,7 +1,9 @@
 import { WithId } from 'mongodb';
 import { Device } from '../domain/device';
 import { devicesCollection } from '../../db/mongo.db';
+import { injectable } from 'inversify';
 
+@injectable()
 export class DevicesRepository {
   async create(device: Device): Promise<string> {
     const insertResult = await devicesCollection.insertOne(device);

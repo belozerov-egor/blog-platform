@@ -6,11 +6,13 @@ import { Blog } from '../domain/blog';
 import { PostForBlogAttributes } from './dtos/post-for-blog-attributes';
 import { Post } from '../../posts/domain/post';
 import { PostsRepository } from '../../posts/repositories/posts.repository';
+import { inject, injectable } from 'inversify';
 
+@injectable()
 export class BlogsService {
   constructor(
-    private readonly postsRepository: PostsRepository,
-    private readonly blogsRepository: BlogsRepository,
+    @inject(PostsRepository) private readonly postsRepository: PostsRepository,
+    @inject(BlogsRepository) private readonly blogsRepository: BlogsRepository,
   ) {}
   async findMany(queryDto: BlogsQueryInput): Promise<{
     items: WithId<Blog>[];

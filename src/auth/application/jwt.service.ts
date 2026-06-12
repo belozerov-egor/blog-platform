@@ -1,3 +1,4 @@
+import { injectable } from 'inversify';
 import jwt from 'jsonwebtoken';
 
 const ACCESS_SECRET = process.env.ACCESS_SECRET || 'fallback_secret_key';
@@ -7,6 +8,7 @@ const JWT_EXPIRES_IN = parseInt(
   10,
 );
 
+@injectable()
 export class JwtService {
   sign(
     accessPayload: object,
