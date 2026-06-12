@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { mapToPostViewModel } from '../mappers/map-to-post-view-model.util';
-import { postsService } from '../../application/posts.service';
 import { errorsHandler } from '../../../core/errors/errors.handler';
+import { postsService } from '../../../compossition-root';
 
 export const getPostsHandler = async (
   req: Request<{ id: string }>,

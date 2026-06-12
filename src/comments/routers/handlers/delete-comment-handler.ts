@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import { commentsService } from '../../application/comments.service';
 import { errorsHandler } from '../../../core/errors/errors.handler';
 import { HttpStatus } from '../../../core/types/http-statuses';
+import { commentsService } from '../../../compossition-root';
 
 export const deleteCommentHandler = async (
   req: Request<{ id: string }>,

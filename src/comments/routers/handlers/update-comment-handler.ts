@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { errorsHandler } from '../../../core/errors/errors.handler';
-import { commentsService } from '../../application/comments.service';
 import { HttpStatus } from '../../../core/types/http-statuses';
+import { commentsService } from '../../../compossition-root';
 
 export const updateCommentHandler = async (
   req: Request<{ id: string }, { content: string }>,

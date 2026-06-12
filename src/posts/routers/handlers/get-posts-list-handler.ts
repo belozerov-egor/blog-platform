@@ -1,12 +1,12 @@
 import { Request, Response } from 'express';
 import { HttpStatus } from '../../../core/types/http-statuses';
 import { mapToPostViewModel } from '../mappers/map-to-post-view-model.util';
-import { postsService } from '../../application/posts.service';
 import { PostSortField } from '../input/post-sort-field';
 import { PaginationAndSorting } from '../../../core/types/pagination-and-sorting';
 import { matchedData } from 'express-validator';
 import { setDefaultSortAndPaginationIfNotExist } from '../../../core/helpers/set-default-sort-and-pagination';
 import { getPagesCount } from '../../../core/helpers/get-pages-count';
+import { postsService } from '../../../compossition-root';
 
 export const getPostsListHandler = async (
   req: Request<{}, {}, {}, PaginationAndSorting<PostSortField>>,

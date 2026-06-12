@@ -1,10 +1,9 @@
 import { Request, Response } from 'express';
 import { PostForBlogAttributes } from '../../application/dtos/post-for-blog-attributes';
 import { errorsHandler } from '../../../core/errors/errors.handler';
-import { blogsService } from '../../application/blogs.service';
-import { postsService } from '../../../posts/application/posts.service';
 import { HttpStatus } from '../../../core/types/http-statuses';
 import { mapToPostViewModel } from '../../../posts/routers/mappers/map-to-post-view-model.util';
+import { blogsService, postsService } from '../../../compossition-root';
 
 export const createPostForBlogHandler = async (
   req: Request<{ id: string }, {}, PostForBlogAttributes>,

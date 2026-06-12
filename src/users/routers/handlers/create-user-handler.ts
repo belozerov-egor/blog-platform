@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
-import { usersService } from '../../application/user.service';
 import { errorsHandler } from '../../../core/errors/errors.handler';
 import { UserAttributes } from '../../application/dtos/user-attributes';
 import { HttpStatus } from '../../../core/types/http-statuses';
+import { usersService } from '../../../compossition-root';
 
 export const createUserHandler = async (
   req: Request<{}, UserAttributes>,

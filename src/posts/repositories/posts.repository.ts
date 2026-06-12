@@ -1,13 +1,14 @@
-import { blogsRepository } from '../../blogs/repositories/blogs.repository';
+import { BlogsRepository } from '../../blogs/repositories/blogs.repository';
 import { ObjectId, WithId } from 'mongodb';
-import { postsCollection } from '../../db/mongo.db';
 import { Post } from '../domain/post';
 import { PostAttributes } from '../application/dtos/post-attributes';
 import { RepositoryNotFoundError } from '../../core/errors/repository-not-found.error';
 import { PaginationAndSorting } from '../../core/types/pagination-and-sorting';
 import { PostSortField } from '../routers/input/post-sort-field';
+import { postsCollection } from '../../db/mongo.db';
 
-export const postsRepository = {
+export class PostsRepository {
+  constructor(private readonly blogsRepository: BlogsRepository) {}
   async findMany(
     queryDto: PaginationAndSorting<PostSortField>,
   ): Promise<{ items: WithId<Post>[]; totalCount: number }> {
@@ -24,7 +25,7 @@ export const postsRepository = {
 
     const totalCount = await postsCollection.countDocuments(filter);
     return { items, totalCount };
-  },
+  }
 
   async findForBlog(
     id: string,
@@ -43,7 +44,7 @@ export const postsRepository = {
 
     const totalCount = await postsCollection.countDocuments(filter);
     return { items, totalCount };
-  },
+  }
 
   async findByIdOrFail(id: string): Promise<WithId<Post>> {
     const post = await postsCollection.findOne({ _id: new ObjectId(id) });
@@ -51,12 +52,12 @@ export const postsRepository = {
       throw new RepositoryNotFoundError('Post not exist');
     }
     return post;
-  },
+  }
 
   async create(newPost: Post): Promise<string> {
     const insertPost = await postsCollection.insertOne(newPost);
     return insertPost.insertedId.toString();
-  },
+  }
 
   async delete(id: string): Promise<void> {
     const deletedPost = await postsCollection.deleteOne({
@@ -66,11 +67,11 @@ export const postsRepository = {
       throw new RepositoryNotFoundError('Post not exist');
     }
     return;
-  },
+  }
 
   async update(id: string, dto: PostAttributes): Promise<void> {
     const post = await postsCollection.findOne({ _id: new ObjectId(id) });
-    const blog = await blogsRepository.findById(dto.blogId);
+    const blog = await this.blogsRepository.findById(dto.blogId);
 
     if (!blog) {
       throw new RepositoryNotFoundError('Blog not exist');
@@ -96,5 +97,5 @@ export const postsRepository = {
     );
 
     return;
-  },
-};
+  }
+}

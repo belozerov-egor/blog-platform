@@ -10,6 +10,8 @@ declare global {
       refreshTokenPayload?: {
         userId: string;
         jti: string;
+        deviceId: string;
+        iat: number;
         exp: number;
       };
     }

@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { HttpStatus } from '../../../core/types/http-statuses';
-import { blogsService } from '../../application/blogs.service';
 import { errorsHandler } from '../../../core/errors/errors.handler';
+import { blogsService } from '../../../compossition-root';
 
 export const deleteBlogHandler = async (
   req: Request<{ id: string }>,

@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
 import { HttpStatus } from '../../../core/types/http-statuses';
 import { PostAttributes } from '../../application/dtos/post-attributes';
-import { postsService } from '../../application/posts.service';
 import { errorsHandler } from '../../../core/errors/errors.handler';
+import { postsService } from '../../../compossition-root';
 
 export const updateBlogHandler = async (
   req: Request<{ id: string }, {}, PostAttributes>,

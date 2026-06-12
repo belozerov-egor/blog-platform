@@ -3,7 +3,7 @@ import { errorsHandler } from '../../../core/errors/errors.handler';
 import { PaginationAndSorting } from '../../../core/types/pagination-and-sorting';
 import { CommentsSortField } from '../../../comments/routers/input/comments-sort-field';
 import { matchedData } from 'express-validator';
-import { commentsService } from '../../../comments/application/comments.service';
+import { commentsService } from '../../../compossition-root';
 
 export const getPostCommentsHandler = async (
   req: Request<

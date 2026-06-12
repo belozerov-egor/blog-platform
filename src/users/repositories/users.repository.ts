@@ -4,17 +4,17 @@ import { ObjectId, WithId } from 'mongodb';
 import { RepositoryNotFoundError } from '../../core/errors/repository-not-found.error';
 import { BadRequestError } from '../../core/errors/bad-request.error';
 
-export const usersRepository = {
+export class UsersRepository {
   async findByLoginOrEmail(loginOrEmail: string): Promise<WithId<User> | null> {
     return usersCollection.findOne({
       $or: [{ login: loginOrEmail }, { email: loginOrEmail }],
     });
-  },
+  }
 
   async create(user: User): Promise<string> {
     const insertResult = await usersCollection.insertOne(user);
     return insertResult.insertedId.toString();
-  },
+  }
   async delete(id: string): Promise<void> {
     const deleteResult = await usersCollection.deleteOne({
       _id: new ObjectId(id),
@@ -23,14 +23,14 @@ export const usersRepository = {
       throw new RepositoryNotFoundError('User not found');
     }
     return;
-  },
+  }
   async findByEmailOrFail(email: string): Promise<WithId<User>> {
     const user = await usersCollection.findOne({ email });
     if (!user) {
       throw new RepositoryNotFoundError('User not found');
     }
     return user;
-  },
+  }
 
   async updateConfirmationCode(
     email: string,
@@ -46,7 +46,35 @@ export const usersRepository = {
         },
       },
     );
-  },
+  }
+
+  async setPasswordRecoveryCode(
+    email: string,
+    code: string,
+    expiresAt: Date,
+  ): Promise<void> {
+    await usersCollection.updateOne(
+      { email },
+      { $set: { passwordRecovery: { code, expiresAt } } },
+    );
+  }
+
+  async findByRecoveryCode(code: string): Promise<WithId<User> | null> {
+    return usersCollection.findOne({ 'passwordRecovery.code': code });
+  }
+
+  async updatePasswordHash(
+    userId: ObjectId,
+    passwordHash: string,
+  ): Promise<void> {
+    await usersCollection.updateOne(
+      { _id: userId },
+      {
+        $set: { passwordHash },
+        $unset: { passwordRecovery: '' },
+      },
+    );
+  }
 
   async confirm(code: string): Promise<void> {
     const user = await usersCollection.findOne({
@@ -65,5 +93,5 @@ export const usersRepository = {
       { 'emailConfirmation.code': code },
       { $set: { 'emailConfirmation.isConfirmed': true } },
     );
-  },
-};
+  }
+}

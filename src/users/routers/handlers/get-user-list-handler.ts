@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { UserQueryInput } from '../input/user-query-input';
 import { matchedData } from 'express-validator';
 import { errorsHandler } from '../../../core/errors/errors.handler';
-import { usersService } from '../../application/user.service';
+import { usersService } from '../../../compossition-root';
 
 export const getUserListHandler = async (req: Request, res: Response) => {
   try {

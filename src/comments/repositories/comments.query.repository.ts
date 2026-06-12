@@ -6,7 +6,7 @@ import { getPagesCount } from '../../core/helpers/get-pages-count';
 import { CommentsSortField } from '../routers/input/comments-sort-field';
 import { PaginationAndSorting } from '../../core/types/pagination-and-sorting';
 
-export const commentsQueryRepository = {
+export class CommentsQueryRepository {
   async findMany(
     postId: string,
     dto: PaginationAndSorting<CommentsSortField>,
@@ -41,7 +41,7 @@ export const commentsQueryRepository = {
       pageSize,
       pagesCount: getPagesCount(pageSize, totalCount),
     };
-  },
+  }
   async findByIdOrFail(id: string): Promise<CommentViewModel> {
     const res = await commentsCollection.findOne({ _id: new ObjectId(id) });
 
@@ -49,8 +49,8 @@ export const commentsQueryRepository = {
       throw new RepositoryNotFoundError('Comment not exist');
     }
     return mapToView(res);
-  },
-};
+  }
+}
 
 const mapToView = (comment: WithId<TComment>): CommentViewModel => {
   return {

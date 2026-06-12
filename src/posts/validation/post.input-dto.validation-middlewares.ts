@@ -1,5 +1,5 @@
 import { body } from 'express-validator';
-import { blogsRepository } from '../../blogs/repositories/blogs.repository';
+import { blogsRepository } from '../../compossition-root';
 
 const nameValidation = body('title')
   .isString()

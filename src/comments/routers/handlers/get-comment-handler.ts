@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { errorsHandler } from '../../../core/errors/errors.handler';
-import { commentsService } from '../../application/comments.service';
+import { commentsService } from '../../../compossition-root';
 
 export const getCommentHandler = async (
   req: Request<{ id: string }>,
