@@ -4,7 +4,6 @@ import {
   BadRequestException,
   Injectable,
   NotFoundException,
-  UnauthorizedException,
 } from '@nestjs/common';
 import { Extension } from '../../../../core/exceptions/domain-exceptions';
 
@@ -60,12 +59,17 @@ export class UsersRepository {
       errorsMessages: errors,
     });
   }
-  async findUserOrFail(loginOrEmail: string): Promise<UserDocument> {
-    const user = await this.UserModel.findOne({
+  async findByLoginOrEmail(loginOrEmail: string): Promise<UserDocument | null> {
+    return this.UserModel.findOne({
       $or: [{ login: loginOrEmail }, { email: loginOrEmail }],
     });
+  }
+  async findUserOrFail(loginOrEmail: string): Promise<UserDocument> {
+    const user = await this.findByLoginOrEmail(loginOrEmail);
     if (!user) {
-      throw new UnauthorizedException();
+      throw new BadRequestException({
+        errorsMessages: [{ message: 'user not found', field: 'email' }],
+      });
     }
     return user;
   }
@@ -74,7 +78,24 @@ export class UsersRepository {
       confirmationCode: code,
     });
     if (!user) {
-      throw new BadRequestException('Confirmation code not found', 'code');
+      throw new BadRequestException({
+        errorsMessages: [
+          { message: 'confirmation code not found', field: 'code' },
+        ],
+      });
+    }
+    return user;
+  }
+  async findUserByRecoveryCode(code: string): Promise<UserDocument> {
+    const user = await this.UserModel.findOne({
+      recoveryCode: code,
+    });
+    if (!user) {
+      throw new BadRequestException({
+        errorsMessages: [
+          { message: 'recovery code not found', field: 'recoveryCode' },
+        ],
+      });
     }
     return user;
   }

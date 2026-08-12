@@ -11,8 +11,7 @@ import {
 } from '@nestjs/common';
 import { PostService } from '../application/post.service';
 import { PostQueryRepository } from '../infrastructure/qery/post.query-repository';
-import { PostRepository } from '../infrastructure/post.repository';
-import { CreatePostDto } from '../dto/create-post.dto';
+import { CreatePostInputDto } from './input-dto/create-post.input-dto';
 import { PostViewDto } from './view-dto/post-view.dto';
 import { GetPostsQueryParamsInputDto } from './input-dto/get-post-query-params.input-dto';
 import { PaginatedViewDto } from '../../../../core/dto/base.paginated.view-dto';
@@ -22,7 +21,6 @@ export class PostsController {
   constructor(
     private postService: PostService,
     private postQueryRepository: PostQueryRepository,
-    private postRepository: PostRepository,
   ) {}
   @Get()
   async getPosts(
@@ -35,7 +33,7 @@ export class PostsController {
     return await this.postQueryRepository.getPostOrFail(id);
   }
   @Post()
-  async createPost(@Body() postDto: CreatePostDto): Promise<PostViewDto> {
+  async createPost(@Body() postDto: CreatePostInputDto): Promise<PostViewDto> {
     const postId = await this.postService.createPost(postDto);
     return await this.postQueryRepository.getPostOrFail(postId);
   }
@@ -43,7 +41,7 @@ export class PostsController {
   @HttpCode(204)
   async updatePost(
     @Param('id') id: string,
-    @Body() postDto: CreatePostDto,
+    @Body() postDto: CreatePostInputDto,
   ): Promise<void> {
     await this.postService.updatePost(id, postDto);
   }

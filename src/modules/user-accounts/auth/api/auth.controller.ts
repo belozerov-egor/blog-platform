@@ -17,6 +17,9 @@ import { JwtAuthGuard } from '../guards/bearer/jwt-auth.guard';
 import { CreateUserInputDto } from '../../users/api/input-dto/create-user.input-dto';
 import { RegistrationConfirmationDto } from '../dto/registration-confirmation.dto';
 import { Throttle } from '@nestjs/throttler';
+import { RegistrationEmailResandingDto } from '../dto/registration-email-resanding.dto';
+import { PasswordRecoveryDto } from '../dto/password-recovery.dto';
+import { NewPasswordDto } from '../dto/new-password.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -26,6 +29,7 @@ export class AuthController {
     private authQueryRepository: AuthQueryRepository,
   ) {}
   @Post('login')
+  @HttpCode(200)
   @UseGuards(LocalAuthGuard)
   login(@ExtractUserFromRequest() user: UserContextDto): {
     accessToken: string;
@@ -45,10 +49,28 @@ export class AuthController {
   registration(@Body() dto: CreateUserInputDto) {
     return this.usersService.registration(dto);
   }
-  @Throttle({ default: { limit: 10, ttl: 10_000 } })
+  @Throttle({ default: { limit: 5, ttl: 10_000 } })
   @HttpCode(204)
   @Post('registration-confirmation')
   registrationConfirmation(@Body() dto: RegistrationConfirmationDto) {
     return this.authService.registrationConfirmation(dto.code);
+  }
+  @Throttle({ default: { limit: 5, ttl: 10_000 } })
+  @HttpCode(204)
+  @Post('registration-email-resending')
+  registrationEmailResanding(@Body() dto: RegistrationEmailResandingDto) {
+    return this.authService.registrationEmailResanding(dto.email);
+  }
+  @Throttle({ default: { limit: 5, ttl: 10_000 } })
+  @HttpCode(204)
+  @Post('password-recovery')
+  passwordRecovery(@Body() dto: PasswordRecoveryDto) {
+    return this.authService.passwordRecovery(dto.email);
+  }
+  @Throttle({ default: { limit: 5, ttl: 10_000 } })
+  @HttpCode(204)
+  @Post('new-password')
+  newPassword(@Body() dto: NewPasswordDto) {
+    return this.authService.newPassword(dto.recoveryCode, dto.newPassword);
   }
 }

@@ -14,7 +14,7 @@ import { GetBlogsQueryParamsInputDto } from './input-dto/get-blogs-query-params.
 import { BlogsViewDto } from './view-dto/blogs.view-dto';
 import { BlogsQueryRepository } from '../infrastructure/query/blogs.query-repository';
 import { BlogsService } from '../application/blogs.service';
-import { CreateBlogDto } from '../dto/create-blog.dto';
+import { CreateBlogInputDto } from './input-dto/create-blog.input-dto';
 import { PostViewDto } from '../../posts/api/view-dto/post-view.dto';
 import { GetPostsQueryParamsInputDto } from '../../posts/api/input-dto/get-post-query-params.input-dto';
 import { PostQueryRepository } from '../../posts/infrastructure/qery/post.query-repository';
@@ -56,7 +56,7 @@ export class BlogsController {
     return this.postsQueryRepository.getPostOrFail(postId);
   }
   @Post()
-  async create(@Body() body: CreateBlogDto): Promise<BlogsViewDto> {
+  async create(@Body() body: CreateBlogInputDto): Promise<BlogsViewDto> {
     const id = await this.blogService.create(body);
     return this.blogsQueryRepository.getByIdOrNotFoundFail(id);
   }
@@ -64,7 +64,7 @@ export class BlogsController {
   @HttpCode(204)
   async update(
     @Param('id') id: string,
-    @Body() dto: CreateBlogDto,
+    @Body() dto: CreateBlogInputDto,
   ): Promise<void> {
     const blogId = await this.blogService.update(id, dto);
     await this.blogsQueryRepository.getByIdOrNotFoundFail(blogId);

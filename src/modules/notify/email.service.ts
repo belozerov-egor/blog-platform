@@ -7,7 +7,6 @@ export class EmailService {
 
   async sendConfirmationEmail(to: string, code: string): Promise<void> {
     await this.mailerService.sendMail({
-      from: `"Blog Platform" <${process.env.EMAIL_FROM}>`,
       to,
       subject: 'Welcome to Blog Platform! Confirm your Email',
       html: `<h1>Thank for your registration</h1>
