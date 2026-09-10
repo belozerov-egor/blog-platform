@@ -16,6 +16,8 @@ import { PaginatedViewDto } from '../../../../core/dto/base.paginated.view-dto';
 import { UserViewModelDto } from './view-dto/user-view-model.dto';
 import { CreateUserInputDto } from './input-dto/create-user.input-dto';
 import { BaseAuthGuard } from '../guards/basic/basic-auth.guard';
+import { CommandBus } from '@nestjs/cqrs';
+import { CreateUserCommand } from '../application/usecases/create-user.usecase';
 
 @Controller('users')
 @UseGuards(BaseAuthGuard)
@@ -23,6 +25,7 @@ class UsersController {
   constructor(
     private usersService: UsersService,
     private usersQueryRepository: UsersQueryRepository,
+    private commandBus: CommandBus,
   ) {}
   @Get()
   async getUsers(
@@ -32,7 +35,7 @@ class UsersController {
   }
   @Post()
   async createUser(@Body() dto: CreateUserInputDto) {
-    const userId = await this.usersService.createUser(dto);
+    const userId = await this.commandBus.execute(new CreateUserCommand(dto));
     return this.usersQueryRepository.findOneOrFail(userId);
   }
   @Delete(':id')

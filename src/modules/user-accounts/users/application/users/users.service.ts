@@ -14,24 +14,6 @@ export class UsersService {
     private bcryptService: BcryptService,
     private emailService: EmailService,
   ) {}
-  async createUser({ email, login, password }: CreateUserDto): Promise<string> {
-    await this.userRepository.checkLoginAndEmailAreUniqueOrFail({
-      email,
-      login,
-    });
-    const passwordHash: string =
-      await this.bcryptService.generateHash(password);
-    const user = this.UserModel.createInstance(
-      {
-        email,
-        login,
-        passwordHash,
-      },
-      true,
-    );
-    await this.userRepository.save(user);
-    return user._id.toString();
-  }
   async deleteUser(userId: string) {
     const user = await this.userRepository.findOneOrFail(userId);
     user.makeDeleted();
@@ -39,7 +21,6 @@ export class UsersService {
   }
   async registration(dto: CreateUserDto) {
     const { email, login, password } = dto;
-    console.log(dto);
     await this.userRepository.checkLoginAndEmailAreUniqueOrFail({
       email,
       login,
