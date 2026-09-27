@@ -50,7 +50,6 @@ export function pipesSetup(app: INestApplication) {
       //Для преобразования ошибок класс валидатора в необходимый вид
       exceptionFactory: (errors: ValidationError[]) => {
         const formattedErrors = errorFormatter(errors);
-        console.log(formattedErrors);
         return new BadRequestException({
           errorsMessages: formattedErrors,
         });

@@ -13,7 +13,6 @@ export class BaseAuthGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
     const request = context.switchToHttp().getRequest<Request>();
     const authHeader = request.headers.authorization;
-    console.log(authHeader);
     if (!authHeader) {
       throw new UnauthorizedException();
     }
